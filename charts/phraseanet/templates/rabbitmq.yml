@@ -5,6 +5,10 @@ metadata:
   name: phraseanet-rabbitmq
 spec:
   replicas: 1
+  # The data volume can be a ReadWriteOnce disk (EBS): the old pod must release it
+  # before the new one starts, and two RabbitMQ nodes never share the same data.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: phraseanet
