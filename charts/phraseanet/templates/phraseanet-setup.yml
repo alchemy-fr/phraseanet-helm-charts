@@ -2,9 +2,15 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: phraseanet-setup
+  # One Job per release revision: an upgrade never collides with the Job of the
+  # previous one, still kept for ttlSecondsAfterFinished.
+  name: phraseanet-setup-{{ .Release.Revision }}
   annotations:
-    "helm.sh/hook": post-install, post-upgrade
+    # pre-upgrade: migrate the database and the configuration before the pods of
+    # the new version start, else they fail on the old schema and helm --wait never
+    # gets to a post-upgrade hook. post-install: on a first install the setup needs
+    # the PVCs and services the chart creates.
+    "helm.sh/hook": post-install, pre-upgrade
     "helm.sh/hook-weight": "2"
 spec:
   ttlSecondsAfterFinished: 420
