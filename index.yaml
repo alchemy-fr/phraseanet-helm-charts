@@ -3,6 +3,16 @@ entries:
   phraseanet:
   - apiVersion: v2
     appVersion: 4.2.2
+    created: "2026-12-18T16:03:37.613952907Z"
+    description: Helm chart for Phraseanet
+    digest: e1f36e69ff2cd1c7fe012ed6c6fb72f163fa1a8d65dec3ee645397bcd9dab3b5
+    name: phraseanet
+    type: application
+    urls:
+    - https://github.com/alchemy-fr/phraseanet-helm-charts/releases/download/phraseanet-0.52.0/phraseanet-0.52.0.tgz
+    version: 0.52.0
+  - apiVersion: v2
+    appVersion: 4.2.2
     created: "2026-12-18T10:17:20.120192053Z"
     description: Helm chart for Phraseanet
     digest: 8e7e6a357b64661d205675d73948febd5f263033dd0878091a8643fe03d143de
